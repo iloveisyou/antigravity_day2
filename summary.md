@@ -4,6 +4,7 @@
 실시간 점심 메뉴 투표 화면 개발을 모두 완료하고 로컬 브라우저 환경에서 동작 및 스타일 검증을 마쳤으며, Vercel 서비스에 `antigravity-day2` 프로젝트로 최종 배포를 완료하였습니다.
 
 - **Vercel 배포 주소**: https://antigravity-day2.vercel.app
+- **GitHub 저장소 주소**: https://github.com/iloveisyou/antigravity_day2
 
 ## 산출물 파일
 - **[index.html](file:///Users/iloveisyou/Desktop/Project/AI/antigravity/day2/index.html)**: 점심 메뉴 4개 카드, 닉네임 입력란, 투표하기 버튼, 결과 게이지바 영역으로 구성된 구조 정의.
