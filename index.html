@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="실시간 점심 메뉴 투표 서비스. 오늘 먹을 메뉴를 선택하고 실시간 득표 현황을 확인하세요.">
+  <title>오늘 뭐 먹지? - 실시간 점심 메뉴 투표</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div class="background-decor">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+  </div>
+
+  <main class="container">
+    <header class="app-header">
+      <div class="badge">오늘의 투표 🗳️</div>
+      <h1>오늘 뭐 먹지?</h1>
+      <p class="subtitle">실시간 점심 메뉴 선택. 가장 먹고 싶은 메뉴에 투표해보세요!</p>
+    </header>
+
+    <section class="voting-section">
+      <div class="nickname-container">
+        <label for="voter-input" class="input-label">닉네임 👤</label>
+        <input type="text" id="voter-input" class="nickname-input" placeholder="닉네임 입력 (자동 생성됨)" maxlength="10">
+      </div>
+
+      <div class="cards-grid">
+        <!-- 비빔밥 -->
+        <div class="menu-card" data-menu="bibimbap" role="radio" aria-checked="false" tabindex="0">
+          <div class="menu-emoji">🥗</div>
+          <div class="menu-info">
+            <h3 class="menu-name">비빔밥</h3>
+            <span class="menu-desc">신선한 나물과 건강한 한 끼</span>
+          </div>
+          <div class="selection-indicator"></div>
+        </div>
+
+        <!-- 돈까스 -->
+        <div class="menu-card" data-menu="tonkatsu" role="radio" aria-checked="false" tabindex="0">
+          <div class="menu-emoji">🥩</div>
+          <div class="menu-info">
+            <h3 class="menu-name">돈까스</h3>
+            <span class="menu-desc">겉바속촉 바삭한 클래식 식사</span>
+          </div>
+          <div class="selection-indicator"></div>
+        </div>
+
+        <!-- 국밥 -->
+        <div class="menu-card" data-menu="gukbap" role="radio" aria-checked="false" tabindex="0">
+          <div class="menu-emoji">🍲</div>
+          <div class="menu-info">
+            <h3 class="menu-name">국밥</h3>
+            <span class="menu-desc">든든하고 뜨끈한 국물 한 그릇</span>
+          </div>
+          <div class="selection-indicator"></div>
+        </div>
+
+        <!-- 샐러드 -->
+        <div class="menu-card" data-menu="salad" role="radio" aria-checked="false" tabindex="0">
+          <div class="menu-emoji">🥗</div>
+          <div class="menu-info">
+            <h3 class="menu-name">샐러드</h3>
+            <span class="menu-desc">가볍고 프레시한 웰빙 다이어트식</span>
+          </div>
+          <div class="selection-indicator"></div>
+        </div>
+      </div>
+
+      <div class="action-container">
+        <button id="vote-btn" class="btn primary-btn" disabled>투표하기</button>
+        <button id="show-results-btn" class="btn secondary-btn">투표 결과 보기 📊</button>
+      </div>
+    </section>
+
+    <section class="results-section hidden">
+      <div class="results-card">
+        <div class="results-header">
+          <h2>실시간 투표 결과</h2>
+          <span id="total-votes" class="total-badge">총 0표</span>
+        </div>
+
+        <div class="results-chart">
+          <!-- Bibimbap Result -->
+          <div class="chart-row" id="result-bibimbap">
+            <div class="chart-label">
+              <span class="label-emoji">🥗</span>
+              <span class="label-name">비빔밥</span>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-bar" style="width: 0%;"></div>
+            </div>
+            <div class="chart-value">
+              <span class="vote-count">0표</span>
+              <span class="vote-percentage">0%</span>
+            </div>
+          </div>
+
+          <!-- Tonkatsu Result -->
+          <div class="chart-row" id="result-tonkatsu">
+            <div class="chart-label">
+              <span class="label-emoji">🥩</span>
+              <span class="label-name">돈까스</span>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-bar" style="width: 0%;"></div>
+            </div>
+            <div class="chart-value">
+              <span class="vote-count">0표</span>
+              <span class="vote-percentage">0%</span>
+            </div>
+          </div>
+
+          <!-- Gukbap Result -->
+          <div class="chart-row" id="result-gukbap">
+            <div class="chart-label">
+              <span class="label-emoji">🍲</span>
+              <span class="label-name">국밥</span>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-bar" style="width: 0%;"></div>
+            </div>
+            <div class="chart-value">
+              <span class="vote-count">0표</span>
+              <span class="vote-percentage">0%</span>
+            </div>
+          </div>
+
+          <!-- Salad Result -->
+          <div class="chart-row" id="result-salad">
+            <div class="chart-label">
+              <span class="label-emoji">🥗</span>
+              <span class="label-name">샐러드</span>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-bar" style="width: 0%;"></div>
+            </div>
+            <div class="chart-value">
+              <span class="vote-count">0표</span>
+              <span class="vote-percentage">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="reset-btn" class="btn text-btn">투표 초기화 🔄</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
